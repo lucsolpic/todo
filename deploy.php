@@ -14,12 +14,13 @@ set('keep_releases', 5);
 // La receta tambien da permisos de escritura a storage y bootstrap/cache.
 set('http_user', 'www-data');
 set('writable_mode', 'acl');
-set('ssh_multiplexing', false);
+set('ssh_multiplexing', true);
 
 host('practica')
     ->set('hostname', '172.16.211.119')
     ->set('remote_user', 'sa04-deployer')
     ->set('identity_file', __DIR__ . '/.deploy/id_ed25519')
+    ->set('ssh_control_path', __DIR__ . '/.deploy/control')
     ->set('ssh_arguments', ['-o UserKnownHostsFile=' . __DIR__ . '/.deploy/known_hosts', '-o StrictHostKeyChecking=yes'])
     ->set('deploy_path', '/var/www/es-cipfpbatoi-deployer/html');
 
