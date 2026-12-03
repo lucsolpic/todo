@@ -11,7 +11,7 @@
         http-equiv="X-UA-Compatible"
         content="ie=edge"
     >
-    <title>Todo Application</title>
+    <title>Todo de Lucas</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
@@ -22,7 +22,7 @@
         <a href="/">Home</a>
 
         {{-- create todo --}}
-        <x-card title="To-Do Application">
+        <x-card title="Todo de Lucas">
             <form
                 action="{{ $model->exists ? route('todo.update', $model->id) : route('todo.store') }}"
                 method="POST"
