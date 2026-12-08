@@ -22,7 +22,7 @@
         <a href="/">Home</a>
 
         {{-- create todo --}}
-        <x-card title="Todo de Lucas">
+        <x-card title="Todo de Lucas actualizado">
             <form
                 action="{{ $model->exists ? route('todo.update', $model->id) : route('todo.store') }}"
                 method="POST"
